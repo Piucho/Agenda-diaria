@@ -749,7 +749,7 @@ function renderCycle(){
    '<div class="f2"><label class="f">Temperatura basal (°C)<input type="number" id="cT" step="0.01" min="35" max="38.5" inputmode="decimal" placeholder="36,45"></label><label class="f">Nota<input id="cN" placeholder="Ej: cólicos leves"></label></div>'+
    '<div class="tools"><button class="big g" id="cSave">Guardar registro</button><button class="big r" id="cPer">Me llegó el periodo en esta fecha</button></div>'+
    '<p class="note">Toma la temperatura al despertar, antes de levantarte, siempre a la misma hora.</p></div>'+
-   '<div class="card"><h3 style="font-size:22px">Temperatura basal</h3><div class="fig" id="tFig"><svg id="tSvg" role="img" aria-label="Gráfica de temperatura basal"></svg></div>'+
+   '<div class="card"><h3 style="font-size:22px">Temperatura basal</h3>'+(Object.values(S.cyc.logs).filter(l=>l&&l.temp).length<2?'<p class="note" style="margin:10px 0 4px">Registra al menos 2 temperaturas para ver la gráfica.</p>':'<div class="fig" id="tFig"><svg id="tSvg" role="img" aria-label="Gráfica de temperatura basal"></svg></div>')+
    '<div class="f2" style="margin-top:14px"><label class="f">Duración del ciclo (días)<input type="number" id="cLen" min="20" max="45" value="'+esc(S.cyc.len)+'"></label><label class="f">Duración del periodo (días)<input type="number" id="cPl" min="1" max="10" value="'+esc(S.cyc.plen)+'"></label></div>'+
    '<p class="note">'+(ci&&ci.P.length>1?'Promedio con tus registros: '+ci.len+' días.':'Con dos o más periodos registrados, Tic usa tu promedio real.')+'</p>'+
    '<h3 style="font-size:18px;margin-top:14px">Historial</h3><div class="hist">'+(ci?ci.P.slice(0,6).map(p=>'<div class="hrow2"><span><b>Periodo</b> · '+shortD(p)+'</span><button class="ab" data-dp="'+p+'" aria-label="Borrar">'+IC.trash+'</button></div>').join(''):'')+
@@ -771,7 +771,7 @@ const ro=new ResizeObserver(()=>drawTemp());
 function drawTemp(){
   const s=$('#tSvg');if(!s)return;ro.observe($('#tFig'));const W=s.clientWidth,H=s.clientHeight;if(!W)return;
   const{T,res}=tempShift(),D=T.slice(-30);
-  if(D.length<2){s.innerHTML='<text x="'+W/2+'" y="'+H/2+'" text-anchor="middle" fill="currentColor" font-size="14" font-weight="700">Registra al menos 2 temperaturas para ver la gráfica</text>';return}
+  if(D.length<2){s.innerHTML='';return}
   const lo=Math.min(...D.map(x=>x[1]))-.1,hi=Math.max(...D.map(x=>x[1]))+.1,pl=38,pr=10,pt=12,pb=24;
   const X=i=>pl+(W-pl-pr)*(D.length===1?0:i/(D.length-1)),Y=v=>pt+(H-pt-pb)*(1-(v-lo)/(hi-lo));
   let g='<g font-size="11" font-weight="700" fill="currentColor">';[lo+.1,(lo+hi)/2,hi-.1].forEach(v=>{g+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="currentColor" stroke-opacity=".15"/><text x="4" y="'+(Y(v)+4)+'">'+v.toFixed(1).replace('.',',')+'</text>'});
