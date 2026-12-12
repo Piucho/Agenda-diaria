@@ -251,7 +251,7 @@ textarea{flex:1;font-size:17px;min-height:60px;resize:vertical}
 .cd{aspect-ratio:1/1.05;border:2px solid var(--ln);border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:15px;position:relative;background:var(--card);line-height:1}
 .cd.out{visibility:hidden}
 .cd.per{background:var(--r)}.cd.pper{background:repeating-linear-gradient(45deg,var(--r) 0 5px,var(--card) 5px 9px)}
-.cd.fer{background:var(--y);color:#111}.cd.ov{background:var(--b);color:#111}
+.cd.fer{background:var(--y);color:#111}.cd.ovu{background:var(--b);color:#111}
 .cd.tdy{outline:3px solid var(--ln);outline-offset:1px}
 .cd small{font-size:9px;font-weight:800}
 .cd .md{position:absolute;bottom:3px;width:7px;height:7px;border-radius:50%;background:var(--g);border:1px solid var(--ln)}
@@ -716,7 +716,7 @@ function dayKind(d,ci){
   for(const p of ci.P){const x=diff(p,d);if(x>=0&&x<ci.plen)return{k:'per'}}
   if(d<ci.last)return{k:''};
   for(let k=0;k<4;k++){const cs=addDays(ci.last,k*ci.len);if(k>0){const x=diff(cs,d);if(x>=0&&x<ci.plen)return{k:'pper'}}
-    const x=diff(addDays(cs,ci.len-14),d);if(x===0)return{k:'ov'};if(x>=-5&&x<=1)return{k:'fer',fs:x===-5}}
+    const x=diff(addDays(cs,ci.len-14),d);if(x===0)return{k:'ovu'};if(x>=-5&&x<=1)return{k:'fer',fs:x===-5}}
   return{k:''};
 }
 function tempShift(){
