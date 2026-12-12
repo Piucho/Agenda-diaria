@@ -61,7 +61,7 @@ label.f{display:grid;gap:4px;font-weight:800;font-size:14px}
       <p class="joke" id="hJoke">&nbsp;</p>
       <div class="tags"><span class="st" id="hDate">Hoy</span><span class="st w" id="hWeek">Día 1 de 7</span><span class="st w" id="hTest" hidden></span></div>
     </div>
-    <svg class="tic" id="tic" viewBox="0 0 130 130" aria-label="Tic, el reloj despertador" role="img"><g stroke="#111" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M44 110l-8 13M80 110l8 13" fill="none"/><path d="M30 123h12M82 123h12" fill="none"/><circle cx="30" cy="28" r="14" fill="#2F80ED"/><circle cx="94" cy="28" r="14" fill="#2F80ED"/><path d="M62 10v10" fill="none"/><circle cx="62" cy="9" r="5" fill="#FFD23F"/><path d="M108 70q16-6 14-26" fill="none"/><circle cx="121" cy="40" r="7" fill="#fff"/><circle cx="62" cy="68" r="46" fill="#E63946"/><circle cx="62" cy="68" r="33" fill="#fff"/><circle cx="50" cy="60" r="5.5" fill="#111"/><circle cx="74" cy="60" r="5.5" fill="#111"/><path d="M47 75q15 15 30 0" fill="#111"/></g><circle cx="52" cy="58" r="1.8" fill="#fff"/><circle cx="76" cy="58" r="1.8" fill="#fff"/><circle cx="41" cy="72" r="5" fill="#ff9fb0"/><circle cx="83" cy="72" r="5" fill="#ff9fb0"/></svg>
+    <svg class="tic" id="tic" viewBox="0 0 130 130" aria-label="Tic: toca para instalar la app" role="button" tabindex="0" style="cursor:pointer"><g stroke="#111" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M44 110l-8 13M80 110l8 13" fill="none"/><path d="M30 123h12M82 123h12" fill="none"/><circle cx="30" cy="28" r="14" fill="#2F80ED"/><circle cx="94" cy="28" r="14" fill="#2F80ED"/><path d="M62 10v10" fill="none"/><circle cx="62" cy="9" r="5" fill="#FFD23F"/><path d="M108 70q16-6 14-26" fill="none"/><circle cx="121" cy="40" r="7" fill="#fff"/><circle cx="62" cy="68" r="46" fill="#E63946"/><circle cx="62" cy="68" r="33" fill="#fff"/><circle cx="50" cy="60" r="5.5" fill="#111"/><circle cx="74" cy="60" r="5.5" fill="#111"/><path d="M47 75q15 15 30 0" fill="#111"/></g><circle cx="52" cy="58" r="1.8" fill="#fff"/><circle cx="76" cy="58" r="1.8" fill="#fff"/><circle cx="41" cy="72" r="5" fill="#ff9fb0"/><circle cx="83" cy="72" r="5" fill="#ff9fb0"/></svg>
   </div>
 </header>
 
@@ -305,7 +305,7 @@ textarea{flex:1;font-size:17px;min-height:60px;resize:vertical}
       <p class="note">Con la agenda abierta, Tic suena y vibra a la hora de cada propósito. Para avisos con la app cerrada, usa el botón de calendario de cada propósito: tu celular hará sonar la alarma.</p>
       <div class="tools"><button class="big y" id="bNotif">Activar notificaciones</button><button class="big" id="bTest">Probar la alarma de Tic</button></div><p class="note" id="notifS"></p></div>
     <div class="card"><h3 style="font-size:22px">Datos y semana</h3>
-      <div class="tools"><button class="big" id="bExp">Descargar respaldo (.json)</button><button class="big" id="bImp">Importar respaldo</button><button class="big r" id="bReset">Reiniciar la semana ahora</button><button class="big" id="bNext">Probar: avanzar al día siguiente</button><button class="big" id="bReal">Volver a la fecha real</button></div>
+      <div class="tools"><button class="big g" id="bInst" hidden>Instalar la app en este celular</button><button class="big" id="bExp">Descargar respaldo (.json)</button><button class="big" id="bImp">Importar respaldo</button><button class="big r" id="bReset">Reiniciar la semana ahora</button><button class="big" id="bNext">Probar: avanzar al día siguiente</button><button class="big" id="bReal">Volver a la fecha real</button></div>
       <p class="note">El reinicio semanal limpia solo la agenda. Metas, perfil, carpetas, ciclo y chequeos se quedan.</p></div>
   </div>
 </section>
@@ -336,6 +336,17 @@ textarea{flex:1;font-size:17px;min-height:60px;resize:vertical}
   <button data-v="salud" style="--c:var(--r)"><svg class="i" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span id="navS">Salud</span></button>
   <button data-v="yo" style="--c:var(--ink);--t:var(--bg)"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Yo</button>
 </nav>
+<style>
+.inst{position:fixed;left:12px;right:12px;bottom:calc(92px + env(safe-area-inset-bottom));z-index:25;display:none;align-items:center;gap:10px;background:var(--y);color:#111;border:3px solid #111;border-radius:18px;box-shadow:4px 4px 0 #111;padding:8px 10px;max-width:520px;margin:auto}
+.inst.show{display:flex}
+.inst .tic{width:58px;margin:0;animation:hop 3s ease-in-out infinite}
+.inst div{flex:1}
+.inst b{font-family:Fredoka,sans-serif;font-size:18px;display:block;line-height:1.1}
+.inst span{font-size:13px;font-weight:700}
+.inst .go{min-height:48px;padding:0 14px;border:3px solid #111;border-radius:12px;background:var(--g);color:#111;font-weight:800;box-shadow:2px 2px 0 #111}
+.inst .x{width:36px;height:36px;font-weight:800;font-size:20px;color:#111}
+</style>
+<div class="inst" id="inst" role="dialog" aria-label="Instalar la app"><span id="instTic"></span><div><b>¡Llévame a tu pantalla!</b><span id="instTx">Instala la agenda con un toque</span></div><button class="go" id="instGo">Instalar</button><button class="x" id="instX" aria-label="Ahora no">×</button></div>
 <div class="toast" id="toast" role="status" aria-live="polite"><span id="toastT"></span><button id="toastB" hidden>Deshacer</button></div>
 <div class="ov" id="ov"><div class="dlg card" role="dialog" aria-modal="true" id="dlg"></div></div>
 <div class="ov lb" id="lb"><img id="lbI" alt="Imagen adjunta ampliada"></div>
@@ -874,6 +885,29 @@ function welcome(){
     {l:'Ahora no',fn:()=>{S.onb=true;save()}}],true);
   $('#wS').onclick=e=>{const b=e.target.closest('[data-s]');if(b)$$('#wS button').forEach(x=>x.setAttribute('aria-pressed',x===b))};
 }
+
+/* --- Instalar como app --- */
+let defP=null;
+const standalone=()=>{try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}};
+const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+$('#instTic').innerHTML=TIC;
+function instShow(){if(standalone())return;$('#bInst').hidden=false;if((S.instHide||0)>Date.now())return;$('#instTx').textContent=defP?'Instala la agenda con un toque':'Toca aquí y te digo cómo';$('#inst').classList.add('show')}
+function instHide(){$('#inst').classList.remove('show')}
+function iosHelp(){ask(TIC+'<h2>Ponme en tu pantalla</h2><p>1. Abajo, toca el botón <b>Compartir</b> (el cuadro con la flecha hacia arriba).</p><p>2. Elige <b>«Agregar a inicio»</b>.</p><p>3. Toca <b>Agregar</b>. ¡Listo, ahí estará Tic!</p>',[{l:'Entendido',c:'g'}])}
+async function doInstall(){
+  if(defP){defP.prompt();try{const c=await defP.userChoice;if(c.outcome==='accepted'){instHide();$('#bInst').hidden=true}}catch(e){}defP=null;return}
+  if(isIOS)return iosHelp();
+  ask(TIC+'<h2>Ponme en tu pantalla</h2><p>Toca el menú <b>⋮</b> de Chrome (arriba a la derecha) y elige <b>«Instalar app»</b> o <b>«Agregar a pantalla principal»</b>.</p>',[{l:'Entendido',c:'g'}]);
+}
+const TICJ=['¡Ya vivo en tu pantalla! Ahora a cumplir metas.','Tic tac, tic tac… ¿ya tomaste agua?','Me haces cosquillas. ¡A trabajar!','Soy un reloj, pero puntual de verdad.'];
+function ticTap(){const t=$('#tic');t.classList.add('shake');setTimeout(()=>t.classList.remove('shake'),700);if(standalone()){toast(pick(TICJ));return}doInstall()}
+$('#tic').addEventListener('click',ticTap);$('#tic').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();ticTap()}});
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();defP=e;instShow()});
+window.addEventListener('appinstalled',()=>{instHide();$('#bInst').hidden=true;toast('¡Tic ya vive en tu pantalla!')});
+$('#instGo').onclick=doInstall;$('#bInst').onclick=doInstall;
+$('#instX').onclick=()=>{S.instHide=Date.now()+3*864e5;save();instHide()};
+if(isIOS&&!standalone())setTimeout(instShow,1500);
+setTimeout(()=>{if(!standalone()&&!defP&&!isIOS)$('#bInst').hidden=false},4000);
 
 /* --- Arranque --- */
 setAspect(ASP.includes(S.aspect)?S.aspect:'necesario');
